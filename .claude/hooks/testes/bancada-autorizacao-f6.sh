@@ -82,6 +82,14 @@ al_tem "$AL_EXEC" '**O teto da F6 não se amplia** (DS-223)' \
   && [ "$(grep -c '^| DS-223 ' "$AL_DSF")" -eq 1 ]
 afirma "ds223-rota-depois-do-teto" $? "teto F6 fixo; PR aberto vai a trabalho sucessor, codigo na main vai a OC"
 
+# DS-242 (conselhos, onda 0d): a sprint sem PR com codigo fora da main e o terceiro caso.
+# Afirmacao de texto: a base vem da F1 sem expxBase (CONVENCOES, origin/HEAD), que o texto manda conferir
+al_tem "$AL_EXEC" '**Sprint sem PR com código fora da main**' \
+  && al_tem "$AL_EXEC" 'Não empilhe o sucessor sobre uma predecessora que não pode ser mesclada' \
+  && al_tem "$AL_SKILL" 'na sprint sem PR, por trabalho sucessor a partir da base padrão do projeto' \
+  && [ "$(grep -c '^| DS-242 ' "$AL_DSF")" -eq 1 ]
+afirma "ds242-sprint-sem-pr-nasce-da-main" $? "sprint sem PR: sucessor a partir da base padrao absorve as tasks; nao empilha"
+
 # --------------------------------------------------------- mutantes DS-175
 # Cada copia leva planejamento + bloqueios + helper de caminho + trava. O controle
 # intacto percorre todos os oraculos usados pelos 21 mutantes; cada mutante muda
