@@ -85,7 +85,8 @@ afirma "ds223-rota-depois-do-teto" $? "teto F6 fixo; PR aberto vai a trabalho su
 # DS-242 (conselhos, onda 0d): a sprint sem PR com codigo fora da main e o terceiro caso.
 # Afirmacao de texto: a base vem da F1 sem expxBase, na ordem completa do 01-ingestao
 # (CONVENCOES, origin/HEAD, branch atual principal), que o texto manda conferir
-al_tem "$AL_EXEC" '**Sprint sem PR com código fora da main**'   && al_tem "$AL_EXEC" 'e por fim a branch atual quando ela é a principal' \
+al_tem "$AL_EXEC" '**Sprint sem PR com código fora da main**' \
+  && al_tem "$AL_EXEC" 'sem base informada pelo caller: `CONVENCOES.md`, depois `origin/HEAD`, e por fim a branch atual quando ela é a principal' \
   && al_tem "$AL_EXEC" 'Não empilhe o sucessor sobre uma predecessora que não pode ser mesclada' \
   && al_tem "$AL_SKILL" 'na sprint sem PR, por trabalho sucessor a partir da base padrão do projeto' \
   && [ "$(grep -c '^| DS-242 ' "$AL_DSF")" -eq 1 ]
